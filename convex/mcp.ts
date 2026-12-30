@@ -79,6 +79,14 @@ export const context = internalQuery({
   },
 });
 
+/**
+ * This endpoint's address, which Claude's token has to be issued for. Must
+ * match the audience in auth.config.ts. Convex sets CONVEX_SITE_URL itself.
+ */
+function resourceUrl(): string {
+  return `${process.env.CONVEX_SITE_URL}/mcp`;
+}
+
 function off(): Response {
   return new Response("Not found", { status: 404 });
 }
@@ -87,7 +95,7 @@ function off(): Response {
 export const protectedResource = httpAction(async () => {
   if (!mcpEnabled()) return off();
   return Response.json({
-    resource: process.env.MCP_RESOURCE_URL,
+    resource: resourceUrl(),
     authorization_servers: [process.env.CLERK_JWT_ISSUER_DOMAIN],
     scopes_supported: ["profile", "email", "offline_access"],
     bearer_methods_supported: ["header"],
@@ -99,7 +107,7 @@ export const endpoint = httpAction(async (ctx, request) => {
   if (!(await hasMcpSession(ctx))) {
     // It has to be a 401 with this header: it's what makes Claude start, or
     // renew, a sign-in.
-    const { origin, pathname } = new URL(process.env.MCP_RESOURCE_URL!);
+    const { origin, pathname } = new URL(resourceUrl());
     const metadata = `${origin}/.well-known/oauth-protected-resource${pathname}`;
     return new Response("Sign in to use the tracker.", {
       status: 401,

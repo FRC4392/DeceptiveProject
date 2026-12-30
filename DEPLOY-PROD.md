@@ -179,14 +179,7 @@ is only there for an alternate Onshape host.
 
 ## 4a. Claude access (MCP)
 
-**Set this before merging the PR that adds `convex/mcp.ts`.**
-`convex/auth.config.ts` reads it, and Convex refuses to deploy without it:
-
-```bash
-npx convex env set --prod MCP_RESOURCE_URL https://neat-alligator-295.convex.site/mcp
-```
-
-Then, on the **production** Clerk instance, under OAuth applications →
+On the **production** Clerk instance, under OAuth applications →
 Settings: turn on Publish CIMD support ("Any compatible CIMD client") and
 Include Audience, and leave access tokens as JWT.
 

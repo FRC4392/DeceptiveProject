@@ -50,12 +50,10 @@ npx convex env set ONSHAPE_TOKEN_ENC_KEY <output of `openssl rand -base64 32`>
 npx convex env set ONSHAPE_BASE_URL <optional alternate Onshape base URL>
 npx convex env set GITHUB_WEBHOOK_SECRET <random string>
 npx convex env set GITHUB_TOKEN <github-PAT>
-npx convex env set MCP_RESOURCE_URL https://<deployment>.convex.site/mcp
 npx convex env set MCP_ENABLED true
 ```
 
-`MCP_RESOURCE_URL` is required: `convex/auth.config.ts` reads it, so Convex
-refuses to deploy without it. `MCP_ENABLED` is the on/off switch for
+`MCP_ENABLED` is the on/off switch for
 [asking Claude](#asking-claude-about-the-tracker), and anything but `true` is
 off.
 

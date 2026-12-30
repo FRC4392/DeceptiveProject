@@ -20,7 +20,7 @@ const CLIENT = "https://claude.ai/oauth/claude-code-client-metadata";
 
 beforeEach(() => {
   vi.stubEnv("MCP_ENABLED", "true");
-  vi.stubEnv("MCP_RESOURCE_URL", RESOURCE);
+  vi.stubEnv("CONVEX_SITE_URL", "https://example.convex.site");
   vi.stubEnv("CLERK_JWT_ISSUER_DOMAIN", ISSUER);
 });
 afterEach(() => vi.unstubAllEnvs());
