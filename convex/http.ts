@@ -9,6 +9,7 @@ import {
 } from "./onshapeOAuth";
 import { onshapeWebhook } from "./onshapeWebhook";
 import { githubWebhook } from "./github";
+import { endpoint, notAllowed, protectedResource } from "./mcp";
 
 const http = httpRouter();
 
@@ -47,5 +48,15 @@ http.route({
 // GitHub issue/PR sync webhook — verified via the HMAC signature GitHub sends
 // in `x-hub-signature-256` (secret = GITHUB_WEBHOOK_SECRET), not app auth.
 http.route({ path: "/github/webhook", method: "POST", handler: githubWebhook });
+
+// Claude's way in. Signed in with Clerk OAuth — see mcp.ts.
+http.route({ path: "/mcp", method: "POST", handler: endpoint });
+http.route({ path: "/mcp", method: "GET", handler: notAllowed });
+http.route({ path: "/mcp", method: "DELETE", handler: notAllowed });
+http.route({
+  path: "/.well-known/oauth-protected-resource/mcp",
+  method: "GET",
+  handler: protectedResource,
+});
 
 export default http;

@@ -1,3 +1,4 @@
+import { getIdentity } from "./lib/auth";
 import { query } from "./_generated/server";
 import { v } from "convex/values";
 
@@ -26,7 +27,7 @@ export const list = query({
   args: {},
   returns: v.array(vUser),
   handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     if (!identity) return [];
     const users = await ctx.db.query("users").take(USER_LIMIT);
     return users.sort((a, b) => a.name.localeCompare(b.name));

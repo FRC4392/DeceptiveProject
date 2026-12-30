@@ -12,6 +12,7 @@ import type { GenericMutationCtx, UserIdentity } from "convex/server";
 import type { DataModel, Doc } from "./_generated/dataModel";
 import { createClerkClient, type User } from "@clerk/backend";
 import {
+  getIdentity,
   readerRole,
   roleFromIdentity,
   roleFromValue,
@@ -145,7 +146,7 @@ export const currentUser = query({
   args: {},
   returns: v.union(vCurrentUser, v.null()),
   handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     if (!identity) return null;
 
     const user = await ctx.db
@@ -168,7 +169,7 @@ export const storeCurrentUser = mutation({
   args: {},
   returns: v.null(),
   handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     if (!identity) throw new Error("Not authenticated");
 
     await upsertUser(ctx, {

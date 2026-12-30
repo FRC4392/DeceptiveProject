@@ -1,4 +1,4 @@
-import type { UserIdentity } from "convex/server";
+import type { Auth, FunctionMetadata, UserIdentity } from "convex/server";
 import type { QueryCtx, MutationCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
 import {
@@ -7,16 +7,48 @@ import {
   type Actor,
   type Role,
 } from "./stages";
+import { isMcpIdentity, mcpEnabled, mcpMayCall } from "./mcpAccess";
 import { activeSeason } from "./season";
 
 type Ctx = QueryCtx | MutationCtx;
+
+/** Queries, mutations and actions alike. */
+type IdentityCtx = {
+  auth: Auth;
+  meta: { getFunctionMetadata(): Promise<FunctionMetadata> };
+};
+
+/**
+ * Who is calling, or null. The only way any function should find out: asking
+ * `ctx.auth` directly would let a Claude token past the list of what Claude
+ * may touch (lib/mcpAccess.ts). auth.test.ts checks nobody does.
+ */
+export async function getIdentity(
+  ctx: IdentityCtx,
+): Promise<UserIdentity | null> {
+  const identity = await ctx.auth.getUserIdentity();
+  if (!identity || !isMcpIdentity(identity)) return identity;
+  const { name } = await ctx.meta.getFunctionMetadata();
+  return mcpMayCall(name) ? identity : null;
+}
+
+/**
+ * For the /mcp endpoint alone: is this a Claude token we accept? A website
+ * session isn't one, and a token Convex won't verify counts as signed out so
+ * Claude is told to sign in again.
+ */
+export async function hasMcpSession(ctx: { auth: Auth }): Promise<boolean> {
+  if (!mcpEnabled()) return false;
+  const identity = await ctx.auth.getUserIdentity().catch(() => null);
+  return identity !== null && isMcpIdentity(identity);
+}
 
 /**
  * The current authenticated user's Clerk id, or null. This is the value stored
  * in `users.authId`, `assigneeIds`, `parts.claimedByUserId`, etc.
  */
 export async function getUserId(ctx: Ctx): Promise<string | null> {
-  const identity = await ctx.auth.getUserIdentity();
+  const identity = await getIdentity(ctx);
   return identity?.subject ?? null;
 }
 
@@ -85,7 +117,7 @@ export function roleFromIdentity(
  * every page with no explanation.
  */
 export async function readerRole(ctx: Ctx): Promise<Role | null> {
-  const identity = await ctx.auth.getUserIdentity();
+  const identity = await getIdentity(ctx);
   if (!identity) return null;
   const user = await ctx.db
     .query("users")
@@ -112,7 +144,7 @@ export function roleOf(
  * needs to know.
  */
 export async function canRead(ctx: Ctx): Promise<boolean> {
-  return (await ctx.auth.getUserIdentity()) !== null;
+  return (await getIdentity(ctx)) !== null;
 }
 
 /** For the reads a lead acts on — the intake queue, the heads-up list. */
