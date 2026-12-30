@@ -11,6 +11,7 @@ import { internal } from "./_generated/api";
 import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import {
+  getIdentity,
   canRead,
   canReadAsMentor,
   requireUserId,
@@ -940,7 +941,7 @@ export const commentOnGitHub = action({
   args: { issueId: v.id("issues"), body: v.string() },
   returns: vWriteResult,
   handler: async (ctx, { issueId, body }) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     if (!identity) throw new Error("Not authenticated");
     const token = process.env.GITHUB_TOKEN;
     if (!token)
@@ -963,7 +964,7 @@ export const setGitHubState = action({
   args: { issueId: v.id("issues"), state: issueStateValidator },
   returns: vWriteResult,
   handler: async (ctx, { issueId, state }) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     if (!identity) throw new Error("Not authenticated");
     const token = process.env.GITHUB_TOKEN;
     if (!token)

@@ -177,6 +177,29 @@ is only there for an alternate Onshape host.
   tracker's own roles (`lead`, `admin`) are set in Settings → People and win
   over Clerk.
 
+## 4a. Claude access (MCP)
+
+**Set this before merging the PR that adds `convex/mcp.ts`.**
+`convex/auth.config.ts` reads it, and Convex refuses to deploy without it:
+
+```bash
+npx convex env set --prod MCP_RESOURCE_URL https://neat-alligator-295.convex.site/mcp
+```
+
+Then, on the **production** Clerk instance, under OAuth applications →
+Settings: turn on Publish CIMD support ("Any compatible CIMD client") and
+Include Audience, and leave access tokens as JWT.
+
+It stays off until you switch it on:
+
+```bash
+npx convex env set --prod MCP_ENABLED true
+```
+
+Connect once from Claude Code and once from claude.ai, then set client
+admission to "Pre-registered and previously connected clients". See
+"Asking Claude about the tracker" in the README.
+
 ## 5. The Onshape OAuth app
 
 Every URL Onshape calls is deployment-specific, so the app registration in

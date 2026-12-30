@@ -50,7 +50,14 @@ npx convex env set ONSHAPE_TOKEN_ENC_KEY <output of `openssl rand -base64 32`>
 npx convex env set ONSHAPE_BASE_URL <optional alternate Onshape base URL>
 npx convex env set GITHUB_WEBHOOK_SECRET <random string>
 npx convex env set GITHUB_TOKEN <github-PAT>
+npx convex env set MCP_RESOURCE_URL https://<deployment>.convex.site/mcp
+npx convex env set MCP_ENABLED true
 ```
+
+`MCP_RESOURCE_URL` is required: `convex/auth.config.ts` reads it, so Convex
+refuses to deploy without it. `MCP_ENABLED` is the on/off switch for
+[asking Claude](#asking-claude-about-the-tracker), and anything but `true` is
+off.
 
 `CONVEX_SITE_URL` is read by backend OAuth helpers and is normally provided by
 Convex for the deployment's HTTP endpoint. `VITE_CONVEX_SITE_URL` is the
@@ -135,6 +142,49 @@ npx convex run shop:grantRole '{"email":"you@example.com","role":"mentor"}'
 Pass `authId` instead of `email` if the roster has no email for them yet (which
 is what a session token with no `email` claim looks like). This sets `appRole`,
 so it holds regardless of what Clerk's token says.
+
+## Asking Claude about the tracker
+
+The app has an MCP endpoint, so people can ask Claude things like "what's left
+on the drivetrain?" and get an answer from live data. It only reads.
+
+### Connecting
+
+In Claude, add a custom connector with the URL
+`https://<deployment>.convex.site/mcp` and sign in with your usual account. On
+a Team or Enterprise plan an Owner adds it first. In Claude Code:
+
+```sh
+claude mcp add --transport http tracker https://<deployment>.convex.site/mcp
+```
+
+then run `/mcp` and sign in.
+
+### Clerk settings
+
+Once per Clerk instance, under **OAuth applications → Settings**:
+
+- **Publish CIMD support** on, so Claude can introduce itself. Client admission
+  has to be "Any compatible CIMD client" the first time each Claude app
+  connects (Claude Code and claude.ai count separately). After that,
+  "Pre-registered and previously connected clients" keeps new apps out.
+- **Include Audience** on. Without it every sign-in is refused.
+- Access tokens stay in **JWT** format.
+
+### What it can reach
+
+Claude acts as the person who connected it, with their role. Convex would
+accept Claude's token on any public function, so `getIdentity` in
+`convex/lib/auth.ts` treats it as signed out everywhere except the functions
+listed in `convex/lib/mcpAccess.ts`. Two rules keep that true:
+
+- Never call `ctx.auth.getUserIdentity()` directly. Use `getIdentity`, or the
+  helpers built on it. A test checks this.
+- A tool that calls a new function needs that function added to the list.
+
+A token lasts up to a day, so someone removed from Clerk can keep reading for
+that long. Role changes apply at once. To cut everyone off, set `MCP_ENABLED`
+to `false`.
 
 ## The part tracker
 
@@ -353,6 +403,7 @@ convex/
   auth.ts            Clerk current-user query, local user sync, webhook,
                      and mentor-only Clerk roster backfill
   auth.config.ts     Convex auth provider config for Clerk JWT validation
+  mcp.ts             the MCP endpoint Claude reads the tracker through
   http.ts            registers Clerk webhook, Onshape OAuth + panel +
                      release webhook, and the GitHub webhook route
   users.ts           user roster queries

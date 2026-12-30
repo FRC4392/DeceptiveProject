@@ -369,7 +369,8 @@ describe("app smoke routes", () => {
       screen.getByRole("heading", { name: "Dashboard" }),
     ).toBeInTheDocument();
     // The three headline numbers: what's left, what's on you, the countdown.
-    expect(screen.getByText("11")).toBeInTheDocument();
+    // The big number, not the schedule chart's "11" on weeks that have one.
+    expect(screen.getByText("11", { selector: "p" })).toBeInTheDocument();
     expect(screen.getByText("Still to do")).toBeInTheDocument();
     expect(screen.getByText("On you")).toBeInTheDocument();
     expect(screen.getByText("Next event")).toBeInTheDocument();

@@ -1,5 +1,6 @@
 // The dashboard's numbers: what's outstanding across the whole app, what's on
 // you, and how long until the robot has to be done.
+import { getIdentity } from "./lib/auth";
 import { query } from "./_generated/server";
 import { v } from "convex/values";
 import { activeSeason } from "./lib/season";
@@ -75,7 +76,7 @@ export const summary = query({
     ),
   }),
   handler: async (ctx) => {
-    const identity = await ctx.auth.getUserIdentity();
+    const identity = await getIdentity(ctx);
     // Asked for without signing in, this used to answer with the team's real
     // totals — only "mine" came back empty.
     if (!identity) return NOTHING;
