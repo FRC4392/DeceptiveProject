@@ -216,20 +216,18 @@ export async function resolveSyncParts(
     wvid,
     elementId,
   );
-  const parts = studioParts.map(
-    (p): NormalizedPart => ({
-      partId: p.partId,
-      name: p.name ?? "Onshape part",
-      material: p.material?.displayName ?? null,
-      sourceDocumentId: documentId,
-      sourceElementId: elementId,
-      sameDocument: true,
-      quantity: 1,
-      // A Part Studio holds what the team drew; library content lives in an
-      // assembly, not here.
-      standardContent: false,
-    }),
-  );
+  const parts = studioParts.map((p): NormalizedPart => ({
+    partId: p.partId,
+    name: p.name ?? "Onshape part",
+    material: p.material?.displayName ?? null,
+    sourceDocumentId: documentId,
+    sourceElementId: elementId,
+    sameDocument: true,
+    quantity: 1,
+    // A Part Studio holds what the team drew; library content lives in an
+    // assembly, not here.
+    standardContent: false,
+  }));
   return { elementType, elementName, children: [], parts };
 }
 
@@ -251,8 +249,7 @@ export async function fetchCompanyId(ctx: ActionCtx): Promise<string | null> {
   if (!res.ok) return null;
   // Onshape has answered this one both ways over the years; take either.
   const json = (await res.json()) as
-    | { items?: Array<{ id?: string }> }
-    | Array<{ id?: string }>;
+    { items?: Array<{ id?: string }> } | Array<{ id?: string }>;
   const items = Array.isArray(json) ? json : (json.items ?? []);
   return items[0]?.id ?? null;
 }
