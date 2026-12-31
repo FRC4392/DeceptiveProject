@@ -13,8 +13,7 @@ describe("a markdown comment body", () => {
       <MarkdownBody body="see https://example.com/a" />,
     );
     const root = container.firstElementChild!;
-    expect(root.className).toContain("break-words");
-    expect(root.className).toContain("[overflow-wrap:anywhere]");
+    expect(root.className).toContain("wrap-anywhere");
     // And it has to be allowed to shrink in the flex row it sits in.
     expect(root.className).toContain("min-w-0");
   });

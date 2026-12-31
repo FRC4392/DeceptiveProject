@@ -203,13 +203,13 @@ export function PartPage() {
         part={part}
         process={process}
         detail={stageDetail}
-        className="rounded-lg border bg-card p-4 shadow-sm"
+        className="rounded-lg border bg-card p-4 shadow-xs"
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-6">
           {/* What to do, right now. */}
-          <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-sm">
+          <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-xs">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -312,7 +312,7 @@ export function PartPage() {
           </section>
 
           {isLead && (
-            <section className="rounded-lg border bg-card p-4 shadow-sm">
+            <section className="rounded-lg border bg-card p-4 shadow-xs">
               <h2 className="font-semibold">Lead controls</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Move this part anywhere, including back a stage.
@@ -342,7 +342,7 @@ export function PartPage() {
           )}
 
           {openProblems.length > 0 && (
-            <section className="rounded-lg border border-danger/40 bg-card p-4 shadow-sm">
+            <section className="rounded-lg border border-danger/40 bg-card p-4 shadow-xs">
               <h2 className="font-semibold text-danger">Open problems</h2>
               <ul className="mt-3 space-y-3">
                 {openProblems.map((problem) => (
@@ -384,7 +384,7 @@ export function PartPage() {
             </section>
           )}
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Notes</h2>
             <div className="mt-3 space-y-4">
               {(notes ?? []).map((note) => (
@@ -430,7 +430,7 @@ export function PartPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-card shadow-sm">
+          <section className="rounded-lg border bg-card shadow-xs">
             <h2 className="border-b px-4 py-3 font-semibold">History</h2>
             <ul className="divide-y">
               {(history ?? []).map((event) => (
@@ -457,7 +457,7 @@ export function PartPage() {
 
         {/* Right rail */}
         <aside className="space-y-4">
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Files</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Drawings, DXFs and STLs come straight from Onshape — open the part
@@ -486,7 +486,7 @@ export function PartPage() {
             )}
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">From Onshape</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <Row label="Subsystem" value={subsystem?.name} />
@@ -503,7 +503,7 @@ export function PartPage() {
             </dl>
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">People</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <Row label="Designed" value={personName(part.designerUserId)} />

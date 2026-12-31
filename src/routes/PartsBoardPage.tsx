@@ -122,7 +122,7 @@ export function PartsBoardPage() {
       </div>
 
       {/* Under 600px one column at a time, with a sticky picker. */}
-      <div className="sticky top-[6.5rem] z-10 -mx-4 overflow-x-auto bg-background px-4 py-2 sm:hidden">
+      <div className="sticky top-26 z-10 -mx-4 overflow-x-auto bg-background px-4 py-2 sm:hidden">
         <div className="flex gap-2">
           {STAGE_LIST.map(({ stage }) => (
             <button
@@ -204,7 +204,7 @@ export function PartsBoardPage() {
       </div>
 
       {isLead && headsUp && headsUp.length > 0 && (
-        <section className="rounded-lg border bg-card shadow-sm">
+        <section className="rounded-lg border bg-card shadow-xs">
           <header className="flex items-baseline justify-between gap-2 border-b px-4 py-3">
             <h2 className="font-semibold">Heads up</h2>
             <span className="text-xs text-muted-foreground">

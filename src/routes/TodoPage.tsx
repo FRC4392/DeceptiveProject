@@ -120,7 +120,7 @@ export function TodoPage() {
         </div>
       </header>
 
-      <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-sm">
+      <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-xs">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
           Right now
         </p>
@@ -180,7 +180,7 @@ export function TodoPage() {
         {error && <p className="mt-2 text-sm text-danger">{error}</p>}
       </section>
 
-      <section className="rounded-lg border bg-card p-4 shadow-sm">
+      <section className="rounded-lg border bg-card p-4 shadow-xs">
         <h2 className="font-semibold">Notes</h2>
         <div className="mt-3 space-y-4">
           {(notes ?? []).map((note) => (

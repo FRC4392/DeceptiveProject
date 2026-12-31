@@ -211,7 +211,7 @@ export function AssemblyPage() {
           {/* Where it's up to, and the one button that moves it on. */}
           <section
             className={cn(
-              "rounded-lg border-2 bg-card p-4 shadow-sm",
+              "rounded-lg border-2 bg-card p-4 shadow-xs",
               status.done
                 ? "border-success"
                 : status.ready
@@ -285,7 +285,7 @@ export function AssemblyPage() {
           </section>
 
           {isLead && (
-            <section className="rounded-lg border bg-card p-4 shadow-sm">
+            <section className="rounded-lg border bg-card p-4 shadow-xs">
               <h2 className="font-semibold">Details</h2>
 
               <div className="mt-3 grid gap-3 sm:max-w-lg">
@@ -392,7 +392,7 @@ export function AssemblyPage() {
             </section>
           )}
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">What it's made of</h2>
             <div className="mt-3">
               {row && rows && parts && cots ? (
@@ -417,7 +417,7 @@ export function AssemblyPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Notes</h2>
             <div className="mt-3 space-y-4">
               {(notes ?? []).map((note) => (
@@ -464,7 +464,7 @@ export function AssemblyPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-card shadow-sm">
+          <section className="rounded-lg border bg-card shadow-xs">
             <h2 className="border-b px-4 py-3 font-semibold">History</h2>
             <ul className="divide-y">
               {(history ?? []).map((event) => (
@@ -488,7 +488,7 @@ export function AssemblyPage() {
         </div>
 
         <aside className="space-y-4">
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Files</h2>
             <div className="mt-2 space-y-2 text-sm">
               {cadUrl ? (
@@ -520,7 +520,7 @@ export function AssemblyPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Where it goes</h2>
             <div className="mt-2 space-y-1 text-sm">
               {assembly.isDefault ? (
@@ -555,7 +555,7 @@ export function AssemblyPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">People</h2>
             <dl className="mt-2 space-y-1 text-sm">
               <Row

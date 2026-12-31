@@ -229,7 +229,7 @@ export function SubsystemsPage() {
         </section>
       )}
 
-      <section className="rounded-lg border bg-card p-4 shadow-sm">
+      <section className="rounded-lg border bg-card p-4 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold">Can we build it yet?</h2>
           {isLead && selectedId && (
@@ -367,7 +367,7 @@ export function SubsystemsPage() {
         )}
       </section>
 
-      <section className="rounded-lg border bg-card shadow-sm">
+      <section className="rounded-lg border bg-card shadow-xs">
         <header className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
           <h2 className="font-semibold">Parts list</h2>
           <div className="flex gap-1 rounded-md border p-1">

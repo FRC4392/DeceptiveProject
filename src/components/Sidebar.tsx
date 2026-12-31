@@ -55,7 +55,7 @@ export function Sidebar({
         id="app-menu"
         aria-label="Main menu"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col border-r border-brand-navy bg-gradient-to-b from-brand-deep to-brand-navy text-white transition-[transform,visibility] duration-200 ease-in-out",
+          "fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col border-r border-brand-navy bg-linear-to-b/srgb from-brand-deep to-brand-navy text-white transition-[translate,visibility] duration-200 ease-in-out",
           "lg:visible lg:sticky lg:inset-auto lg:top-0 lg:z-auto lg:h-svh lg:translate-x-0 lg:transition-none",
           // Shut on a phone, it's off-screen *and* out of the way: moved
           // aside alone, its links stayed in the tab order, so the keyboard
@@ -115,7 +115,7 @@ export function Sidebar({
                 >
                   <span>{item.label}</span>
                   {item.badge !== undefined && item.badge > 0 && (
-                    <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-primary-foreground">
+                    <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold leading-5 text-primary-foreground">
                       {item.badge}
                     </span>
                   )}

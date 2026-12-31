@@ -72,7 +72,7 @@ export function SchedulePage() {
       {data === undefined ? (
         <p className="text-sm text-muted-foreground">Loading…</p>
       ) : phases.length === 0 ? (
-        <div className="rounded-lg border bg-card p-6 text-sm shadow-sm">
+        <div className="rounded-lg border bg-card p-6 text-sm shadow-xs">
           <p className="font-medium">No schedule yet.</p>
           {isLead && (
             <p className="mt-1 text-muted-foreground">
@@ -191,7 +191,7 @@ function PhaseEditor({
   }
 
   return (
-    <div className="rounded-lg border bg-card p-4 shadow-sm">
+    <div className="rounded-lg border bg-card p-4 shadow-xs">
       <div className="flex flex-wrap items-center gap-2">
         <Input
           aria-label="Phase name"
@@ -319,7 +319,7 @@ function TaskRow({
           onChange={(e) => setStart(e.target.value)}
           onBlur={saveDates}
           onKeyDown={blurOnEnter}
-          className="w-[9.5rem]"
+          className="w-38"
         />
         <span className="text-sm text-muted-foreground">to</span>
         <Input
@@ -329,7 +329,7 @@ function TaskRow({
           onChange={(e) => setEnd(e.target.value)}
           onBlur={saveDates}
           onKeyDown={blurOnEnter}
-          className="w-[9.5rem]"
+          className="w-38"
         />
       </div>
       <div className="flex items-center gap-1.5 px-1">
@@ -628,7 +628,7 @@ function AddTaskForm({
           aria-label="New task starts"
           value={start}
           onChange={(e) => setStart(e.target.value)}
-          className="w-[9.5rem]"
+          className="w-38"
         />
         <span className="text-sm text-muted-foreground">to</span>
         <Input
@@ -636,7 +636,7 @@ function AddTaskForm({
           aria-label="New task ends"
           value={end}
           onChange={(e) => setEnd(e.target.value)}
-          className="w-[9.5rem]"
+          className="w-38"
         />
       </div>
       <Button type="submit" disabled={saving || !name.trim()}>

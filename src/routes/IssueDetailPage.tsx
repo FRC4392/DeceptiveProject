@@ -86,7 +86,9 @@ export function IssueDetailPage() {
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="brand-title break-words text-3xl">{issue.title}</h1>
+          <h1 className="brand-title wrap-break-word text-3xl">
+            {issue.title}
+          </h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Chip className={stateMeta.badgeClass}>{stateMeta.label}</Chip>
             {issue.isPullRequest && (
@@ -131,7 +133,7 @@ export function IssueDetailPage() {
       {error && <p className="text-sm text-danger">{error}</p>}
 
       {/* What to do about it, the way a part page leads with its one action. */}
-      <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-sm">
+      <section className="rounded-lg border-2 border-primary bg-card p-4 shadow-xs">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary">
           Right now
         </p>
@@ -146,7 +148,7 @@ export function IssueDetailPage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-6">
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Description</h2>
             {issue.body ? (
               <MarkdownBody body={issue.body} className="mt-3" />
@@ -161,7 +163,7 @@ export function IssueDetailPage() {
         </div>
 
         <aside className="space-y-4">
-          <section className="space-y-3 rounded-lg border bg-card p-4 shadow-sm">
+          <section className="space-y-3 rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Details</h2>
             {issue.repo && (
               <MetaRow label="Repo">
@@ -390,7 +392,7 @@ function CommentsSection({ issue }: { issue: Doc<"issues"> }) {
   }
 
   return (
-    <section className="rounded-lg border bg-card p-4 shadow-sm">
+    <section className="rounded-lg border bg-card p-4 shadow-xs">
       <h2 className="font-semibold">Comments</h2>
       <div className="mt-3 space-y-4">
         {(comments ?? []).map((c) => {

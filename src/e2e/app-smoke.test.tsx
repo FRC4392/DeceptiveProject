@@ -409,7 +409,7 @@ describe("app smoke routes", () => {
     });
     expect(appearance.elements.headerTitle).toContain("font-heading");
     expect(appearance.elements.formButtonPrimary).toContain(
-      "!text-primary-foreground",
+      "text-primary-foreground!",
     );
   });
 
