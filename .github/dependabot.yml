@@ -10,9 +10,50 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint only supports TypeScript below 6.1, so anything newer
+      # fails at `npm ci`. Remove this once it supports a newer one.
+      - dependency-name: typescript
+        versions: [">=6.1"]
     groups:
-      # One PR a week for all the minor and patch bumps, instead of one each.
-      # Major versions still get their own PR, since they can break things.
+      # Packages that only install or work together at matching versions. Bumped
+      # one at a time they fail at `npm ci`, so each set gets a single PR, major
+      # versions included. A package joins the first group it matches, so keep
+      # these above `minor-and-patch`.
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+      eslint:
+        patterns:
+          - eslint
+          - "@eslint/*"
+          - eslint-plugin-*
+          - typescript-eslint
+      # Vitest and its helpers follow Vite's major versions, and Vitest is picky
+      # about which @types/node it runs with.
+      vite:
+        patterns:
+          - vite
+          - "@vitejs/*"
+          - vitest
+          - "@vitest/*"
+          - "@testing-library/*"
+          - "@types/node"
+      # tailwind-merge has to match Tailwind's major version. A mismatch still
+      # installs, but merges classes wrongly.
+      tailwind:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/*"
+          - tailwindcss-animate
+          - tailwind-merge
+
+      # One PR a week for all the other minor and patch bumps, instead of one
+      # each. Other major versions still get their own PR, since they can break
+      # things.
       minor-and-patch:
         update-types: [minor, patch]
 
