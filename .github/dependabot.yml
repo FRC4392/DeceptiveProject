@@ -18,8 +18,8 @@ updates:
     groups:
       # Packages that only install or work together at matching versions. Bumped
       # one at a time they fail at `npm ci`, so each set gets a single PR, major
-      # versions included. A package joins the first group it matches, so keep
-      # these above `minor-and-patch`.
+      # versions included. A package joins the group with the most specific
+      # matching pattern; order doesn't matter.
       react:
         patterns:
           - react
@@ -54,7 +54,11 @@ updates:
       # One PR a week for all the other minor and patch bumps, instead of one
       # each. Other major versions still get their own PR, since they can break
       # things.
+      #
+      # The "*" matters: a group with no patterns outranks wildcards such as
+      # `@vitejs/*` and takes those packages from the groups above.
       minor-and-patch:
+        patterns: ["*"]
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
