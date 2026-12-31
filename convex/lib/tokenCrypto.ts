@@ -45,7 +45,7 @@ export async function encryptToken(plaintext: string): Promise<string> {
   const ciphertext = await crypto.subtle.encrypt(
     { name: "AES-GCM", iv: iv as BufferSource },
     key,
-    data as BufferSource,
+    data,
   );
   const combined = new Uint8Array(iv.length + ciphertext.byteLength);
   combined.set(iv, 0);
@@ -61,7 +61,7 @@ export async function decryptToken(encoded: string): Promise<string> {
   const plaintext = await crypto.subtle.decrypt(
     { name: "AES-GCM", iv: iv as BufferSource },
     key,
-    ciphertext as BufferSource,
+    ciphertext,
   );
   return new TextDecoder().decode(plaintext);
 }

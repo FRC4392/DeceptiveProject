@@ -904,9 +904,7 @@ describe("a release the parser can't understand", () => {
     // `properties` as an object rather than an array: `.find` isn't a
     // function on it, so parsing throws where nothing used to catch it.
     stubOnshape(
-      releasePackage([
-        { name: "Side plate", properties: { bogus: true } as never },
-      ]),
+      releasePackage([{ name: "Side plate", properties: { bogus: true } }]),
     );
 
     await deliver(t);

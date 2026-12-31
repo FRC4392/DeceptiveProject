@@ -13,6 +13,7 @@ import { errorText } from "@/lib/errors";
  * "Up for grabs" is the handoff's own wording for an unclaimed card (§6.1),
  * so that's the one everything else was changed to match.
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export const CLAIM_COPY = {
   nobody: "Up for grabs",
   claim: "I'll do it",

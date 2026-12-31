@@ -365,7 +365,7 @@ export const listMine = query({
       const status = statusById.get(assembly._id);
       return {
         assembly,
-        subsystemName: subsystemName.get(assembly.subsystemId as string) ?? "",
+        subsystemName: subsystemName.get(assembly.subsystemId) ?? "",
         ready: status?.ready ?? false,
         summary: status ? blockingSummary(status) : "",
       };
@@ -902,7 +902,7 @@ function mayInstall(
 ): boolean {
   return (
     isMentorOrAbove(actor.role) ||
-    actor.ledSubsystemIds.includes(assembly.subsystemId as string)
+    actor.ledSubsystemIds.includes(assembly.subsystemId)
   );
 }
 
@@ -981,7 +981,7 @@ export const complete = mutation({
         asStage(part.stage),
         shape,
         {
-          subsystemId: part.subsystemId as string,
+          subsystemId: part.subsystemId,
           qtyMade: part.qtyMade,
           qtyNeeded: part.qtyNeeded,
         },

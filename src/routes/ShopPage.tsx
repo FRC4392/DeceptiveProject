@@ -145,7 +145,7 @@ export function ShopPage() {
               stage,
               shape,
               {
-                subsystemId: part.subsystemId as string,
+                subsystemId: part.subsystemId,
                 qtyMade: part.qtyMade,
                 qtyNeeded: part.qtyNeeded,
               },

@@ -17,20 +17,19 @@ type Role = "student" | "lead" | "mentor";
 /** `undefined` role means the signed-in person is still loading. */
 function signedInAs(role: Role | undefined) {
   const asked: string[] = [];
-  vi.mocked(useQuery).mockImplementation(((
-    ref: Parameters<typeof useQuery>[0],
-    args?: unknown,
-  ) => {
-    const name = getFunctionName(ref);
-    if (args !== "skip") asked.push(name);
-    if (name === getFunctionName(api.auth.currentUser)) {
-      return role === undefined
-        ? undefined
-        : { id: "u1", email: "u1@example.com", name: "Dana", role };
-    }
-    if (name === getFunctionName(api.intake.list)) return [];
-    return undefined;
-  }) as unknown as typeof useQuery);
+  vi.mocked(useQuery).mockImplementation(
+    (ref: Parameters<typeof useQuery>[0], args?: unknown) => {
+      const name = getFunctionName(ref);
+      if (args !== "skip") asked.push(name);
+      if (name === getFunctionName(api.auth.currentUser)) {
+        return role === undefined
+          ? undefined
+          : { id: "u1", email: "u1@example.com", name: "Dana", role };
+      }
+      if (name === getFunctionName(api.intake.list)) return [];
+      return undefined;
+    },
+  );
   return asked;
 }
 
