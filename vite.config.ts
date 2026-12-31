@@ -3,11 +3,8 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  // Vitest 4 runs on a newer Vite core than this React 18 app's Vite 5 dev
-  // stack. Let Vitest use esbuild's TSX transform to avoid plugin deprecation
-  // noise while keeping the React plugin for dev/build.
-  plugins: mode === "test" ? [] : [react()],
+export default defineConfig({
+  plugins: [react()],
   // Clerk local development is configured against http://localhost:5173.
   // Pin the port so Vite never silently drifts to 5174 when 5173 is busy.
   server: {
@@ -16,7 +13,7 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   test: {
@@ -24,4 +21,4 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
   },
-}));
+});
