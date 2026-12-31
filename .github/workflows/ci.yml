@@ -23,3 +23,4 @@ jobs:
       - run: npm run lint # tsc + eslint
       - run: npm run format:check # prettier --check .
       - run: npm test # vitest run (includes the src/e2e smoke tests)
+      - run: npx vite build # lint already ran tsc; this catches CSS and bundling errors
