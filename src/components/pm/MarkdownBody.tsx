@@ -28,7 +28,7 @@ export function MarkdownBody({
   return (
     <div
       className={cn(
-        "min-w-0 space-y-3 break-words text-sm [overflow-wrap:anywhere]",
+        "min-w-0 space-y-3 text-sm wrap-anywhere",
         // Block code sits inside <pre>, which brings its own box — so the
         // inline-code chip styling below has to stand down in there.
         "[&_pre>code]:bg-transparent [&_pre>code]:p-0 [&_pre>code]:text-inherit",

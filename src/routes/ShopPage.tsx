@@ -52,7 +52,7 @@ export function ShopPage() {
 
   return (
     <div className="mx-auto max-w-md space-y-4 pb-28">
-      <header className="rounded-lg border bg-card p-4 shadow-sm">
+      <header className="rounded-lg border bg-card p-4 shadow-xs">
         <p className="font-semibold">
           Hi {actor.name.split(" ")[0] || "there"}
         </p>
@@ -90,7 +90,7 @@ export function ShopPage() {
                 key={p._id}
                 type="button"
                 onClick={() => setParams({ p: p._id })}
-                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border bg-card px-3 text-left shadow-sm"
+                className="flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border bg-card px-3 text-left shadow-xs"
               >
                 <span className="min-w-0">
                   <span className="block font-mono text-xs text-muted-foreground">
@@ -115,7 +115,7 @@ export function ShopPage() {
 
       {part && (
         <>
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <p className="text-xs text-muted-foreground">
               {subsystems.get(part.subsystemId)?.name}
             </p>
@@ -156,7 +156,7 @@ export function ShopPage() {
 
             return (
               <>
-                <section className="rounded-lg border bg-card p-4 shadow-sm">
+                <section className="rounded-lg border bg-card p-4 shadow-xs">
                   <h3 className="font-semibold">
                     {stageTask(stage, machine?.name)}
                   </h3>

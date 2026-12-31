@@ -65,7 +65,7 @@ export function MyPartsPage() {
                       <div
                         key={assembly._id}
                         className={cn(
-                          "rounded-lg border bg-card p-3 shadow-sm",
+                          "rounded-lg border bg-card p-3 shadow-xs",
                           done
                             ? "border-success bg-success/10"
                             : ready && "border-success/40 bg-success/5",

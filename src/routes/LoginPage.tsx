@@ -56,12 +56,12 @@ function SignInCard({ next }: { next: string }) {
           elements: {
             rootBox: "w-full max-w-sm",
             cardBox: "w-full shadow-none",
-            card: "border border-border bg-card text-card-foreground shadow-sm",
+            card: "border border-border bg-card text-card-foreground shadow-xs",
             headerTitle:
               "font-heading text-2xl font-bold italic uppercase tracking-normal",
             headerSubtitle: "text-muted-foreground",
             formButtonPrimary:
-              "bg-primary !text-primary-foreground shadow-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              "bg-primary text-primary-foreground! shadow-none hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             footerActionLink: "text-primary hover:text-primary/90",
           },
         }}

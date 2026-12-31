@@ -163,7 +163,7 @@ export function OrderingPage() {
                       key={item._id}
                       type="button"
                       onClick={() => setOpenId(item._id)}
-                      className="block w-full rounded-lg border bg-card p-3 text-left shadow-sm transition-colors hover:border-primary/50 hover:bg-accent/40"
+                      className="block w-full rounded-lg border bg-card p-3 text-left shadow-xs transition-colors hover:border-primary/50 hover:bg-accent/40"
                     >
                       <span className="block font-medium leading-snug">
                         {item.name}

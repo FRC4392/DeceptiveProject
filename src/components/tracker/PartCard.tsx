@@ -31,7 +31,7 @@ export function PartCard({
   const claimable = isClaimableStage(asStage(part.stage));
 
   return (
-    <div className="rounded-lg border bg-card p-3 shadow-sm transition-colors hover:border-primary/50 hover:bg-accent/40">
+    <div className="rounded-lg border bg-card p-3 shadow-xs transition-colors hover:border-primary/50 hover:bg-accent/40">
       <Link to={`/parts/${part._id}`} className="block">
         <div className="flex items-start justify-between gap-2">
           <span className="whitespace-nowrap font-mono text-sm font-medium">

@@ -316,7 +316,7 @@ function Headline({
   return (
     <section
       className={cn(
-        "rounded-lg border bg-card p-4 shadow-sm",
+        "rounded-lg border bg-card p-4 shadow-xs",
         accent && "border-primary",
       )}
     >
@@ -367,7 +367,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col rounded-lg border bg-card p-4 shadow-sm">
+    <section className="flex flex-col rounded-lg border bg-card p-4 shadow-xs">
       <h2 className="font-semibold">{title}</h2>
       <div className="grow">{children}</div>
       <Link

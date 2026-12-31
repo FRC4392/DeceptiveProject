@@ -481,13 +481,13 @@ export function GanttChart({
     const following = !dragging && preview.has(task._id);
 
     const className = cn(
-      "absolute top-1.5 bottom-1.5 flex items-center gap-1 overflow-hidden rounded-md px-1.5 text-left text-[11px] font-medium leading-none shadow-sm",
+      "absolute top-1.5 bottom-1.5 flex items-center gap-1 overflow-hidden rounded-md px-1.5 text-left text-[11px] font-medium leading-none shadow-xs",
       BAR_COLOURS[status],
       clippedStart && "rounded-l-none",
       clippedEnd && "rounded-r-none",
       clashing.length > 0 && "ring-2 ring-inset ring-danger",
       editable &&
-        "cursor-move focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+        "cursor-move focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
       dragging && "ring-2 ring-ring",
       following && "opacity-80 ring-1 ring-ring",
     );

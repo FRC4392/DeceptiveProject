@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility brand-title {
+  /* Athletic display treatment — Saira Condensed italic caps. Headlines,
+     hero type, and page titles only; never body copy. */
+  @apply font-display font-bold italic uppercase tracking-wide;
+}
 
 /* Deceivers Brand System — one blue (Deceiver Blue #004392), cool neutrals,
    two modes. shadcn role tokens mapped from the brand's Light & Dark spec. */
@@ -98,6 +122,27 @@
   }
 }
 
+/* Tailwind 4 stopped giving buttons the pointer cursor. Keep it. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Form fields. Tailwind 4's `space-y-*` puts the gap under each child, which
+   does nothing on an inline <label> and adds a stray gap when Radix's Select
+   renders its hidden native <select> last. Put the gap above, as Tailwind 3
+   did. */
+@layer utilities {
+  .space-y-1\.5 > * {
+    margin-bottom: 0;
+  }
+  .space-y-1\.5 > * + * {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -108,13 +153,5 @@
   ::selection {
     background: #004392;
     color: #fff;
-  }
-}
-
-@layer components {
-  /* Athletic display treatment — Saira Condensed italic caps. Headlines,
-     hero type, and page titles only; never body copy. */
-  .brand-title {
-    @apply font-display font-bold italic uppercase tracking-wide;
   }
 }

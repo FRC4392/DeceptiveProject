@@ -33,7 +33,7 @@ export function IssueCard({
   return (
     <div
       className={cn(
-        "rounded-lg border bg-card p-3 shadow-sm transition-colors hover:border-primary/50 hover:bg-accent/40",
+        "rounded-lg border bg-card p-3 shadow-xs transition-colors hover:border-primary/50 hover:bg-accent/40",
         closed && "opacity-60",
       )}
     >
@@ -52,7 +52,7 @@ export function IssueCard({
           </Chip>
         </div>
 
-        <p className="mt-1 break-words text-sm font-semibold leading-snug">
+        <p className="mt-1 wrap-break-word text-sm font-semibold leading-snug">
           {issue.title}
         </p>
 

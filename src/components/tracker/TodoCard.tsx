@@ -39,7 +39,7 @@ export function TodoCard({
   return (
     <div
       className={cn(
-        "rounded-lg border bg-card p-3 shadow-sm transition-colors",
+        "rounded-lg border bg-card p-3 shadow-xs transition-colors",
         done && "opacity-60",
       )}
     >

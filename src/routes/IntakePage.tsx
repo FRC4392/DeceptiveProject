@@ -88,7 +88,7 @@ export function IntakePage() {
           )}
 
           {/* Manual tools: always available, zero API calls. */}
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">Add a release by hand</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Works with no Onshape connection at all, and costs nothing.
@@ -117,7 +117,7 @@ export function IntakePage() {
         </div>
 
         <aside className="space-y-4">
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">How parts get here</h2>
             <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>
@@ -132,7 +132,7 @@ export function IntakePage() {
             </ol>
           </section>
 
-          <section className="rounded-lg border bg-card p-4 shadow-sm">
+          <section className="rounded-lg border bg-card p-4 shadow-xs">
             <h2 className="font-semibold">What "Needs drawing" means</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <ProcessLegend />
@@ -140,7 +140,7 @@ export function IntakePage() {
           </section>
 
           {budget && (
-            <section className="rounded-lg border bg-card p-4 shadow-sm">
+            <section className="rounded-lg border bg-card p-4 shadow-xs">
               <h2 className="font-semibold">Onshape API budget</h2>
               <p className="mt-2 text-3xl font-semibold">{budget.used}</p>
               <p className="text-sm text-muted-foreground">
@@ -300,7 +300,7 @@ function IntakeCard({
   const removed = parts.filter((l) => l.kind === "removed");
 
   return (
-    <section className="space-y-4 rounded-lg border bg-card p-4 shadow-sm">
+    <section className="space-y-4 rounded-lg border bg-card p-4 shadow-xs">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <h2 className="font-semibold">{intake.label}</h2>
