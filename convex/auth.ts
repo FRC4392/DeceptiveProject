@@ -269,7 +269,9 @@ export const clerkWebhook = httpAction(async (ctx, request) => {
 
   let event: WebhookEvent;
   try {
-    event = new Webhook(secret).verify(payload, headers) as WebhookEvent;
+    // `verify` only throws on a bad signature; it doesn't return the payload.
+    new Webhook(secret).verify(payload, headers);
+    event = JSON.parse(payload) as WebhookEvent;
   } catch (err) {
     console.error("Clerk webhook verification failed:", err);
     return new Response("Invalid webhook signature", { status: 400 });
