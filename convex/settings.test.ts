@@ -102,11 +102,17 @@ describe("when the allowance renews", () => {
 
   const day = (iso: string) => new Date(`${iso}T12:00:00Z`).getTime();
 
-  /** Five calls last year, two this year, renewing on 1 August. */
-  async function acrossARenewal(t: ReturnType<typeof convexTest>) {
-    // Start the clock before anything is written: convex-test stamps
-    // `_creationTime` in order, so a row can't be dated earlier than one
-    // written before it. Winding back after setup would date "June" in
+  /**
+   * Five calls last year, two this year, renewing on 1 August. Anything that
+   * has to happen before the renewal goes in `beforeRenewal`.
+   */
+  async function acrossARenewal(
+    t: ReturnType<typeof convexTest>,
+    beforeRenewal?: () => Promise<void>,
+  ) {
+    // Start the clock before anything is written, and only ever move it
+    // forward: convex-test never goes back in time, for `_creationTime` or for
+    // `Date.now()` in a handler. Winding back after setup would date "June" in
     // whatever month the suite happens to run.
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(day("2026-06-01"));
@@ -117,6 +123,7 @@ describe("when the allowance renews", () => {
       value: day("2026-08-01"),
     });
     await spend(t, 5);
+    await beforeRenewal?.();
     vi.setSystemTime(day("2026-09-01"));
     await spend(t, 2);
     return mentor;
@@ -152,12 +159,12 @@ describe("when the allowance renews", () => {
 
   test("lifts a Manual the app forced when last year's allowance ran out", async () => {
     const t = convexTest(schema, modules);
-    const mentor = await acrossARenewal(t);
-    vi.setSystemTime(day("2026-07-01"));
-    await t.mutation(internal.settings.forceManualMode, {
-      reason: "Onshape said the allowance was spent (402).",
+    const mentor = await acrossARenewal(t, async () => {
+      vi.setSystemTime(day("2026-07-01"));
+      await t.mutation(internal.settings.forceManualMode, {
+        reason: "Onshape said the allowance was spent (402).",
+      });
     });
-    vi.setSystemTime(day("2026-09-01"));
 
     const budget = await mentor.query(api.settings.budget, {});
     expect(budget.forced).toBe(false);
@@ -178,16 +185,16 @@ describe("when the allowance renews", () => {
 
   test("keeps a mode a mentor chose, renewal or not", async () => {
     const t = convexTest(schema, modules);
-    const mentor = await acrossARenewal(t);
-    vi.setSystemTime(day("2026-07-01"));
-    // The app forced it first…
-    await t.mutation(internal.settings.forceManualMode, { reason: "402" });
-    // …then a mentor chose Lean, which is theirs and carries no reason.
-    await mentor.mutation(api.settings.set, {
-      key: "forcedMode",
-      value: "lean",
+    const mentor = await acrossARenewal(t, async () => {
+      vi.setSystemTime(day("2026-07-01"));
+      // The app forced it first…
+      await t.mutation(internal.settings.forceManualMode, { reason: "402" });
+      // …then a mentor chose Lean, which is theirs and carries no reason.
+      await t.withIdentity(mentorIdentity()).mutation(api.settings.set, {
+        key: "forcedMode",
+        value: "lean",
+      });
     });
-    vi.setSystemTime(day("2026-09-01"));
 
     const budget = await mentor.query(api.settings.budget, {});
     expect(budget.mode).toBe("lean");
