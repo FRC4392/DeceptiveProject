@@ -110,7 +110,9 @@ export function GanttChart({
   const [nudge, setNudge] = useState<{ id: string; span: Span } | null>(null);
   const nudgeRef = useRef(nudge);
   nudgeRef.current = nudge;
-  const nudgeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const nudgeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const [error, setError] = useState<string | null>(null);
 
   const days = useMemo(() => daysIn(range), [range]);
