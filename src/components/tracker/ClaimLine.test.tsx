@@ -49,7 +49,7 @@ function todo(overrides: Partial<Doc<"todos">> = {}) {
   } as Doc<"todos">;
 }
 
-function issue(overrides: Partial<Doc<"issues">> = {}) {
+function issue(overrides: Partial<Doc<"issues">> = {}): Doc<"issues"> {
   return {
     _id: "is_1" as Id<"issues">,
     _creationTime: 0,
@@ -61,7 +61,7 @@ function issue(overrides: Partial<Doc<"issues">> = {}) {
     isPullRequest: false,
     priority: "medium",
     ...overrides,
-  } as Doc<"issues">;
+  };
 }
 
 function assembly(overrides: Partial<Doc<"subAssemblies">> = {}) {

@@ -104,7 +104,7 @@ export function PartPage() {
     stage,
     shape,
     {
-      subsystemId: part.subsystemId as string,
+      subsystemId: part.subsystemId,
       qtyMade: part.qtyMade,
       qtyNeeded: part.qtyNeeded,
     },

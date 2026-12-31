@@ -255,9 +255,7 @@ describe("what a sub-assembly is made of", () => {
   });
 
   it("waits for the ceilings before offering select all", () => {
-    vi.mocked(useQuery).mockImplementation(
-      (() => undefined) as unknown as typeof useQuery,
-    );
+    vi.mocked(useQuery).mockImplementation(() => undefined);
     renderMembers();
     expect(screen.getByLabelText("Select every part")).toBeDisabled();
   });

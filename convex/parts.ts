@@ -490,7 +490,7 @@ export const advance = mutation({
       from,
       process,
       {
-        subsystemId: part.subsystemId as string,
+        subsystemId: part.subsystemId,
         qtyMade: part.qtyMade,
         qtyNeeded: part.qtyNeeded,
       },
@@ -524,7 +524,7 @@ export const moveTo = mutation({
       to,
       process,
       {
-        subsystemId: part.subsystemId as string,
+        subsystemId: part.subsystemId,
         qtyMade: part.qtyMade,
         qtyNeeded: part.qtyNeeded,
       },

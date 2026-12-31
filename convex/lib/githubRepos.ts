@@ -8,7 +8,7 @@
  * when the team moves on — last year's repo keeps last year's `seasonId` and
  * its issues leave the default view on their own.
  */
-import type { Doc, Id } from "../_generated/dataModel";
+import type { Doc } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { activeSeason } from "./season";
 
@@ -89,7 +89,7 @@ export async function scopedRepos(
           r.kind === "season" &&
           (r.seasonId === undefined ||
             season === null ||
-            r.seasonId === (season._id as Id<"seasons">)),
+            r.seasonId === season._id),
       )
       .map((r) => r.fullName),
     withoutRepo: true,

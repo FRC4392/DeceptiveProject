@@ -296,9 +296,9 @@ export function SubsystemsPage() {
 
             const tree = buildAssemblyTree(
               rows.map((r) => ({
-                id: r.assembly._id as string,
+                id: r.assembly._id,
                 isDefault: r.assembly.isDefault,
-                childIds: r.childIds as string[],
+                childIds: r.childIds,
                 quantities: r.quantities,
               })),
             );

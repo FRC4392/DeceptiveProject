@@ -22,7 +22,7 @@ const remove = vi.fn().mockResolvedValue(undefined);
 
 const SUBSYSTEM = "sub_int" as Id<"subsystems">;
 
-function item(overrides: Partial<Doc<"cotsItems">> = {}) {
+function item(overrides: Partial<Doc<"cotsItems">> = {}): Doc<"cotsItems"> {
   return {
     _id: "c_1" as Id<"cotsItems">,
     _creationTime: 0,
@@ -32,7 +32,7 @@ function item(overrides: Partial<Doc<"cotsItems">> = {}) {
     qtyNeeded: 12,
     status: "needed",
     ...overrides,
-  } as Doc<"cotsItems">;
+  };
 }
 
 beforeEach(() => {

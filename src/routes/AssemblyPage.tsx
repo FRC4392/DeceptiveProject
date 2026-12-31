@@ -140,10 +140,10 @@ export function AssemblyPage() {
           : [];
       }),
     ],
-    childIds: row.childIds as string[],
+    childIds: row.childIds,
   }));
   const status = computeAssemblyStatuses(inputs).find((s) => s.id === id) ?? {
-    id: id as string,
+    id,
     ready: false,
     done: false,
     blocking: [],
@@ -157,7 +157,7 @@ export function AssemblyPage() {
   const units = demand?.units.find((u) => u.id === id)?.units;
   const canComplete =
     isMentorOrAbove(actor.role) ||
-    actor.ledSubsystemIds.includes(assembly.subsystemId as string);
+    actor.ledSubsystemIds.includes(assembly.subsystemId);
   const cadUrl = onshapeElementUrl(assembly);
   const mine = assembly.claimedByUserId === currentUserId;
 
@@ -398,15 +398,15 @@ export function AssemblyPage() {
               {row && rows && parts && cots ? (
                 isLead ? (
                   <AssemblyMembers
-                    selected={row as AssemblyRow}
-                    rows={rows as AssemblyRow[]}
+                    selected={row}
+                    rows={rows}
                     parts={parts}
                     cots={cots}
                   />
                 ) : (
                   <MemberReadout
-                    row={row as AssemblyRow}
-                    rows={rows as AssemblyRow[]}
+                    row={row}
+                    rows={rows}
                     parts={parts}
                     cots={cots}
                   />
@@ -592,20 +592,18 @@ function MemberReadout({
   const lines = [
     ...row.partIds.flatMap((id) => {
       const part = parts.find((p) => p._id === id);
-      return part
-        ? [{ id: id as string, label: `${part.partNumber} ${part.name}` }]
-        : [];
+      return part ? [{ id, label: `${part.partNumber} ${part.name}` }] : [];
     }),
     ...row.cotsItemIds.flatMap((id) => {
       const item = cots.find((c) => c._id === id);
-      return item ? [{ id: id as string, label: item.name }] : [];
+      return item ? [{ id, label: item.name }] : [];
     }),
     ...row.childIds.flatMap((id) => {
       const child = rows.find((r) => r.assembly._id === id);
       return child
         ? [
             {
-              id: id as string,
+              id,
               label: `${child.assembly.partNumber} ${child.assembly.name}`,
             },
           ]
